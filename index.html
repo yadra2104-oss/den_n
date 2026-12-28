@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#22093a">
+<title>З Днем народження, Ірино Леонідівно! 🎂</title>
+<meta name="description" content="Яскраве інтерактивне свято для Ірини Леонідівни: торт бажань, кульки з побажаннями, компліменти, лист і салют!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ ПАЛІТРА СВЯТА ============ */
+:root{
+  --plum-950:#160726; --plum-900:#22093a; --plum-800:#2e1150; --plum-700:#3c1a66;
+  --berry:#ff2e8a; --berry-deep:#d61b74; --magenta:#ff4fd8;
+  --amber:#ffb703; --gold:#ffd166; --coral:#ff6b35;
+  --aqua:#22e0c9; --sky:#4cc9f0; --violet:#9d6bff; --lime:#baf24a;
+  --mint:#3ddc97; --danger:#ff4757; --info:#4cc9f0;
+  --cream:#fff6ea; --muted:#c9b3e0; --ink:#2a0a33;
+  --surface:rgba(255,255,255,.055); --line:rgba(255,182,255,.18);
+  --nav-h:78px;
+  --grad-party:linear-gradient(100deg,var(--gold),var(--berry) 40%,var(--magenta) 65%,var(--sky));
+  --grad-btn:linear-gradient(135deg,var(--magenta),var(--coral) 55%,var(--amber));
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Manrope',system-ui,sans-serif; color:var(--cream);
+  background:linear-gradient(160deg,#1a0830,#2b0f4a 45%,#38104e 72%,#1c0a33);
+  min-height:100vh; overflow-x:hidden;
+}
+body.lock{overflow:hidden}
+::selection{background:var(--berry);color:#fff}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:#1a0830}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--berry),var(--amber));border-radius:8px;border:3px solid #1a0830}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--magenta),var(--gold))}
+*{scrollbar-width:thin;scrollbar-color:var(--berry) #1a0830}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+section[id]{scroll-margin-top:calc(var(--nav-h) + 18px)}
+
+/* ============ ФОН: АУРОРА + БОКЕ + ЗЕРНО ============ */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;will-change:transform}
+.b1{width:72vmax;height:72vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle,rgba(255,46,138,.30),transparent 65%);animation:blobA 22s ease-in-out infinite alternate}
+.b2{width:64vmax;height:64vmax;right:-20vmax;top:-10vmax;background:radial-gradient(circle,rgba(157,107,255,.28),transparent 65%);animation:blobB 26s ease-in-out infinite alternate}
+.b3{width:60vmax;height:60vmax;left:-14vmax;bottom:-24vmax;background:radial-gradient(circle,rgba(34,224,201,.17),transparent 65%);animation:blobC 24s ease-in-out infinite alternate}
+.b4{width:46vmax;height:46vmax;right:-12vmax;bottom:-16vmax;background:radial-gradient(circle,rgba(255,183,3,.16),transparent 65%);animation:blobA 30s ease-in-out infinite alternate-reverse}
+@keyframes blobA{to{transform:translate(7vw,5vh) scale(1.14)}}
+@keyframes blobB{to{transform:translate(-6vw,7vh) scale(1.1)}}
+@keyframes blobC{to{transform:translate(5vw,-6vh) scale(1.16)}}
+.bokeh{position:absolute;inset:-40px;background-image:
+  radial-gradient(3px 3px at 12% 22%,rgba(255,209,102,.55),transparent 70%),
+  radial-gradient(2px 2px at 32% 68%,rgba(255,79,216,.5),transparent 70%),
+  radial-gradient(4px 4px at 58% 14%,rgba(76,201,240,.45),transparent 70%),
+  radial-gradient(2px 2px at 74% 48%,rgba(255,246,234,.5),transparent 70%),
+  radial-gradient(3px 3px at 88% 76%,rgba(186,242,74,.4),transparent 70%),
+  radial-gradient(2px 2px at 22% 88%,rgba(157,107,255,.55),transparent 70%),
+  radial-gradient(3px 3px at 46% 42%,rgba(255,107,53,.45),transparent 70%),
+  radial-gradient(2px 2px at 92% 18%,rgba(34,224,201,.5),transparent 70%);
+  animation:bokehDrift 28s linear infinite alternate}
+@keyframes bokehDrift{to{transform:translateY(-34px)}}
+.grain{position:fixed;inset:0;z-index:120;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+#fx{position:fixed;inset:0;z-index:110;pointer-events:none}
+
+/* ============ НАВІГАЦІЯ ============ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:70;background:rgba(24,8,40,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav::after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:var(--sp,0%);background:linear-gradient(90deg,var(--gold),var(--berry),var(--aqua));transition:width .15s linear}
+.nav-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Unbounded';font-weight:700;font-size:14px;white-space:nowrap}
+.brand-cake{font-size:24px;filter:drop-shadow(0 0 10px rgba(255,183,3,.6));animation:cakeBob 3s ease-in-out infinite}
+@keyframes cakeBob{50%{transform:translateY(-3px) rotate(-6deg)}}
+.brand-txt b{background:var(--grad-party);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{font-size:13.5px;font-weight:700;padding:8px 12px;border-radius:999px;color:var(--muted);white-space:nowrap;transition:.2s;border:1px solid transparent}
+.links a:hover{color:var(--gold);background:var(--surface)}
+.links a.active{color:var(--cream);background:linear-gradient(135deg,rgba(255,46,138,.35),rgba(157,107,255,.3));border-color:var(--line)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.sound-btn{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--cream);font-weight:800;font-size:13px;transition:.2s}
+.sound-btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.sound-btn .s-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);animation:dotPulse 1.6s ease-in-out infinite}
+.sound-btn.muted .s-dot{background:#7a6a8f;box-shadow:none;animation:none}
+@keyframes dotPulse{50%{opacity:.4}}
+
+/* ============ КНОПКИ / ЧІПИ ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;font-weight:800;font-size:16px;padding:15px 28px;transition:transform .18s,box-shadow .18s,filter .18s;position:relative}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--grad-btn);color:var(--ink);box-shadow:0 10px 30px rgba(255,46,138,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 16px 40px rgba(255,107,53,.45)}
+.btn-ghost{background:var(--surface);color:var(--cream);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--aqua);color:var(--aqua);transform:translateY(-2px)}
+.btn-sm{padding:9px 16px;font-size:13.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--gold)}
+
+/* ============ ІНТРО: ПОДАРУНОК ============ */
+.intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;background:radial-gradient(80vmax 80vmax at 50% 120%,rgba(255,46,138,.22),transparent 60%),linear-gradient(160deg,#1c0834,#2e0f52 55%,#1c0a33);transition:opacity .65s,visibility .65s}
+.intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-card{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;position:relative;z-index:2}
+.intro-tag{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--aqua);padding:8px 18px;border:1px solid rgba(34,224,201,.4);border-radius:999px;background:rgba(34,224,201,.08)}
+.intro h2{font-family:'Unbounded';font-weight:900;font-size:clamp(1.5rem,4.5vw,2.5rem);background:var(--grad-party);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:var(--muted);font-size:15px;max-width:400px}
+.intro .snd-note{font-size:12.5px;color:var(--muted);opacity:.85}
+.gift{width:190px;height:172px;position:relative;cursor:pointer;animation:giftIdle 2.6s ease-in-out infinite;transition:transform .25s;-webkit-tap-highlight-color:transparent}
+.gift:hover{transform:scale(1.06)}
+.gift.opened{animation:none}
+@keyframes giftIdle{0%,100%{transform:rotate(-2.5deg) translateY(0)}50%{transform:rotate(2.5deg) translateY(-7px)}}
+.gift::after{content:'';position:absolute;bottom:-18px;left:8%;right:8%;height:18px;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);border-radius:50%}
+.gift-box{position:absolute;bottom:0;left:16px;right:16px;height:112px;background:linear-gradient(160deg,#ff4fd8,#c81d8f);border-radius:12px;box-shadow:0 18px 44px rgba(255,46,138,.35),inset 0 -14px 24px rgba(0,0,0,.22)}
+.gift-box::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);background:linear-gradient(180deg,var(--gold),var(--amber))}
+.gift.opened .gift-box{animation:boxSquash .5s ease-out}
+@keyframes boxSquash{30%{transform:scaleY(.88) scaleX(1.06)}100%{transform:none}}
+.gift-lid{position:absolute;top:34px;left:0;right:0;height:36px;background:linear-gradient(160deg,#ff6be0,#e02288);border-radius:9px;box-shadow:0 8px 20px rgba(0,0,0,.35);z-index:2;transition:transform .75s cubic-bezier(.2,.75,.3,1.15),opacity .75s}
+.gift-lid::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:26px;transform:translateX(-50%);background:linear-gradient(180deg,var(--gold),var(--amber))}
+.gift.opened .gift-lid{transform:translateY(-170px) rotate(-24deg);opacity:0}
+.bow{position:absolute;top:-25px;left:50%;transform:translateX(-50%);width:88px;height:34px}
+.bow::before,.bow::after{content:'';position:absolute;top:0;width:36px;height:28px;border:7px solid var(--gold);border-radius:50%/60% 60% 40% 40%;background:rgba(255,209,102,.25)}
+.bow::before{left:0;transform:rotate(-24deg)}
+.bow::after{right:0;transform:rotate(24deg)}
+.bow i{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:16px;height:16px;background:var(--amber);border-radius:5px;box-shadow:0 0 12px rgba(255,183,3,.7)}
+#openGiftBtn{animation:btnGlow 2s ease-in-out infinite}
+@keyframes btnGlow{50%{box-shadow:0 10px 44px rgba(255,183,3,.6),inset 0 1px 0 rgba(255,255,255,.5)}}
+.intro-deco{position:absolute;font-size:34px;opacity:.8;animation:decoFloat var(--dur,6s) ease-in-out var(--del,0s) infinite alternate;pointer-events:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.3))}
+@keyframes decoFloat{to{transform:translateY(-22px) rotate(8deg)}}
+
+/* ============ ГЕРОЙ ============ */
+main{position:relative;z-index:1}
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:calc(var(--nav-h) + 40px) 20px 70px;position:relative;overflow:hidden}
+.hero-inner{position:relative;z-index:2;max-width:900px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);padding:9px 20px;border-radius:999px;border:1px solid rgba(255,209,102,.4);background:rgba(255,183,3,.09)}
+.h1-line{display:block;font-family:'Unbounded';font-weight:700;font-size:clamp(1.35rem,4vw,2.4rem);margin:26px 0 8px;background:var(--grad-party);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hueSlide 7s linear infinite}
+@keyframes hueSlide{to{background-position:220% 0}}
+.h1-name{display:block;font-family:'Unbounded';font-weight:900;font-size:clamp(2rem,7.2vw,4.7rem);line-height:1.15}
+.h1-name .word{display:inline-block;white-space:nowrap;margin:0 .18em}
+.h1-name .lt{display:inline-block;opacity:0}
+body.started .h1-name .lt{animation:ltIn .6s cubic-bezier(.2,.8,.3,1.2) both,ltWave 3.2s ease-in-out infinite;animation-delay:calc(.4s + var(--i)*.05s),calc(1.2s + var(--i)*.12s)}
+@keyframes ltIn{from{opacity:0;transform:translateY(46px) rotate(10deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes ltWave{50%{transform:translateY(-5px)}}
+.hero-sub{margin:24px auto 0;max-width:560px;font-size:clamp(1rem,2.2vw,1.2rem);color:var(--muted);font-weight:600;line-height:1.65}
+.hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.rise{opacity:0}
+body.started .rise{animation:riseIn .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes riseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:13px;font-weight:700;animation:hintBounce 2s ease-in-out infinite;z-index:2}
+@keyframes hintBounce{50%{transform:translateX(-50%) translateY(7px)}}
+.deco{position:absolute;left:var(--x);top:var(--y);z-index:1;transform:translate(calc(var(--px,0)*var(--depth)),calc(var(--py,0)*var(--depth)));transition:transform .25s ease-out;pointer-events:none}
+.deco-in{display:block;font-size:var(--fs,38px);animation:decoFloat var(--dur,6s) ease-in-out var(--del,0s) infinite alternate;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+
+/* ============ СТРІЧКА-МАРКІ ============ */
+.marquee{background:linear-gradient(90deg,var(--berry),var(--coral),var(--amber),var(--berry));transform:rotate(-1.3deg) scale(1.03);padding:13px 0;overflow:hidden;box-shadow:0 14px 40px rgba(255,46,138,.3);position:relative;z-index:3}
+.mq-track{display:flex;width:max-content;animation:mqSlide 26s linear infinite}
+.mq-track span{font-family:'Unbounded';font-weight:700;font-size:16px;letter-spacing:2.5px;color:var(--ink);white-space:nowrap;padding-right:12px}
+@keyframes mqSlide{to{transform:translateX(-50%)}}
+
+/* ============ СЕКЦІЇ ============ */
+.section{padding:96px 20px;max-width:1120px;margin:0 auto;position:relative}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 44px}
+.pill{display:inline-flex;gap:7px;align-items:center;font-size:12.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:7px 16px;border-radius:999px;border:1px solid var(--ac,var(--line));color:var(--ac,var(--gold));background:color-mix(in srgb,var(--ac,var(--gold)) 9%,transparent)}
+.sec-head h2{font-family:'Unbounded';font-weight:900;font-size:clamp(1.6rem,4.4vw,2.6rem);margin:16px 0 12px}
+.sec-head p{color:var(--muted);font-size:16px;line-height:1.65;font-weight:600}
+.sec-cake{--ac:var(--amber)} .sec-balloons{--ac:var(--aqua)} .sec-compl{--ac:var(--violet)} .sec-letter{--ac:var(--coral)} .sec-sky{--ac:var(--sky)}
+.section::before{content:'';position:absolute;inset:-40px -200px;z-index:-1;background:radial-gradient(60% 50% at 50% 30%,color-mix(in srgb,var(--ac) 7%,transparent),transparent 75%);pointer-events:none}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.toolbar{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px}
+.hint{ text-align:center;color:var(--muted);font-size:13.5px;margin-top:16px;font-weight:600}
+
+/* ============ ТОРТ ============ */
+.cake-stage{position:relative;display:grid;place-items:center;padding:26px 0 10px}
+.cake-glow{position:absolute;width:min(560px,90%);height:70%;top:8%;background:radial-gradient(closest-side,rgba(255,183,3,.3),transparent 72%);transition:opacity .9s;pointer-events:none}
+.cake-stage.lights-out .cake-glow{opacity:.12}
+.cake-stage svg{width:min(540px,94vw);height:auto;filter:drop-shadow(0 26px 44px rgba(0,0,0,.5));position:relative;z-index:1}
+.candle{cursor:pointer}
+.candle .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .17s ease-in-out infinite alternate;transition:opacity .3s calc(var(--i)*.09s),transform .3s calc(var(--i)*.09s)}
+.candle:hover .flame{filter:brightness(1.25)}
+@keyframes flick{from{transform:scaleY(1) scaleX(1) rotate(-2deg)}to{transform:scaleY(1.14) scaleX(.9) rotate(2.5deg)}}
+.candle .halo{animation:haloPulse .3s ease-in-out infinite alternate}
+@keyframes haloPulse{from{opacity:.55}to{opacity:.9}}
+.candle.out .flame{animation:none;opacity:0;transform:scale(.1);transition:.18s}
+.candle .smoke{opacity:0;transform-box:fill-box}
+.candle.out .smoke{animation:smokeUp 1.4s ease-out forwards}
+@keyframes smokeUp{0%{opacity:0;transform:translateY(5px)}18%{opacity:.85}100%{opacity:0;transform:translateY(-30px)}}
+.wind{position:absolute;left:-4%;top:36%;width:130px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);opacity:0;z-index:2;pointer-events:none}
+.wind:nth-child(3){top:28%;width:100px}.wind:nth-child(4){top:45%;width:150px}
+.cake-stage.windy .wind{animation:windSweep .85s ease-out forwards}
+.cake-stage.windy .wind:nth-child(3){animation-delay:.1s}
+.cake-stage.windy .wind:nth-child(4){animation-delay:.2s}
+@keyframes windSweep{0%{opacity:0;transform:translateX(0)}20%{opacity:1}100%{opacity:0;transform:translateX(min(60vw,560px))}}
+.btn-blow{overflow:hidden;min-width:290px}
+.blow-fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:rgba(255,255,255,.45);transition:width .12s linear;pointer-events:none}
+.blow-label{position:relative;z-index:1}
+.cake-wish{margin:22px auto 0;max-width:520px;text-align:center;font-family:'Unbounded';font-weight:700;font-size:clamp(1rem,2.6vw,1.3rem);padding:20px 26px;border-radius:20px;background:linear-gradient(135deg,rgba(255,183,3,.16),rgba(255,46,138,.16));border:1.5px solid rgba(255,209,102,.5);color:var(--gold);box-shadow:0 0 44px rgba(255,183,3,.25);animation:bannerIn .6s cubic-bezier(.2,.8,.3,1.3)}
+
+/* ============ КУЛЬКИ ============ */
+.balloon-field{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:26px 20px;padding:26px 6px 6px;min-height:250px}
+.balloon{background:none;border:none;padding:0;transform:scale(var(--s,1));-webkit-tap-highlight-color:transparent}
+.balloon .b-float{display:flex;flex-direction:column;align-items:center;animation:bob var(--dur,4s) ease-in-out var(--del,0s) infinite alternate}
+@keyframes bob{from{transform:translateY(0) rotate(-2.5deg)}to{transform:translateY(-13px) rotate(2.5deg)}}
+.b-body{width:78px;height:94px;border-radius:50% 50% 48% 48%/56% 56% 44% 44%;display:grid;place-items:center;font-size:27px;position:relative;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85) 0 7%,var(--bc) 32%,var(--bc2) 96%);box-shadow:inset -9px -12px 20px rgba(0,0,0,.22),0 14px 30px rgba(0,0,0,.35);transition:transform .18s}
+.b-body::before{content:'';position:absolute;width:19px;height:26px;left:14px;top:12px;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(2px);transform:rotate(-22deg)}
+.b-body::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--bc2)}
+.balloon:not(.popped):hover .b-body{transform:scale(1.1)}
+.balloon:not(.popped):active .b-body{transform:scale(.94)}
+.b-string{display:block;margin-top:8px;opacity:.6}
+.balloon.popped{pointer-events:none;visibility:hidden;transition:visibility 0s linear .26s}
+.balloon.popped .b-body{animation:popBody .22s ease-out forwards}
+.balloon.popped .b-string{opacity:0;transition:.15s}
+@keyframes popBody{40%{transform:scale(1.28)}100%{transform:scale(1.6);opacity:0}}
+.banner{max-width:560px;margin:26px auto 0;text-align:center;padding:15px 22px;border-radius:16px;font-weight:800;font-size:16px;color:#0b3326;background:linear-gradient(100deg,var(--mint),var(--aqua));box-shadow:0 12px 34px rgba(34,224,201,.3);animation:bannerIn .55s cubic-bezier(.2,.8,.3,1.3)}
+@keyframes bannerIn{from{opacity:0;transform:scale(.7) translateY(14px)}to{opacity:1;transform:none}}
+.wish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:30px}
+.wish-grid .empty{grid-column:1/-1;text-align:center;color:var(--muted);font-weight:600;padding:26px;border:1.5px dashed var(--line);border-radius:18px}
+.wish-card{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--wc,var(--berry));animation:wishIn .5s cubic-bezier(.2,.8,.3,1.25)}
+.wish-card .w-e{font-size:24px;line-height:1.2}
+.wish-card p{font-size:14.5px;font-weight:600;line-height:1.55}
+@keyframes wishIn{from{opacity:0;transform:scale(.8) translateY(12px)}to{opacity:1;transform:none}}
+
+/* ============ КОМПЛІМЕНТИ ============ */
+.compl-card{position:relative;max-width:720px;margin:0 auto;padding:46px 40px 34px;border-radius:26px;background:linear-gradient(160deg,rgba(157,107,255,.14),rgba(255,46,138,.08));border:1.5px solid rgba(157,107,255,.4);box-shadow:0 24px 60px rgba(0,0,0,.35),0 0 60px rgba(157,107,255,.12);text-align:center;overflow:hidden}
+.compl-card::before{content:'❝';position:absolute;top:-14px;left:16px;font-size:110px;color:var(--violet);opacity:.3;font-family:Georgia,serif}
+.compl-card::after{content:'✨';position:absolute;bottom:10px;right:18px;font-size:30px;opacity:.6}
+#complText{font-size:clamp(1.2rem,2.7vw,1.65rem);font-weight:700;line-height:1.5;min-height:4.6em;display:grid;place-items:center;transition:filter .15s}
+.compl-card.rolling #complText{filter:blur(1.5px);opacity:.8}
+.compl-card.settle{animation:cardPop .45s cubic-bezier(.2,.8,.3,1.3)}
+@keyframes cardPop{35%{transform:scale(1.035) rotate(.6deg)}100%{transform:none}}
+.compl-meta{margin-top:18px;color:var(--muted);font-size:13.5px;font-weight:700}
+.compl-meta b{color:var(--gold)}
+
+/* ============ ЛИСТ ============ */
+.env-wrap{display:grid;place-items:center;padding:10px 0}
+.env{width:min(430px,92vw);aspect-ratio:1.55;position:relative;background:linear-gradient(160deg,#fff3dd,#ffd9a8);border-radius:16px;box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 50px rgba(255,107,53,.15);cursor:pointer;perspective:700px;transition:transform .25s}
+.env:hover{transform:translateY(-5px) rotate(-.6deg)}
+.env::before{content:'';position:absolute;inset:0 0 auto 0;height:58%;background:linear-gradient(160deg,#ff5fae,#e0227f);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:16px 16px 0 0;transform-origin:top;transition:transform .4s}
+.env:hover::before{transform:rotateX(16deg)}
+.env-address{position:absolute;left:22px;bottom:16px;font-family:'Caveat';font-weight:700;font-size:21px;color:#6b2a4d;line-height:1.3;text-align:left}
+.env-stamp{position:absolute;right:16px;top:14px;width:58px;height:66px;border:2px dashed rgba(255,246,234,.85);border-radius:6px;display:grid;place-items:center;font-size:26px;background:rgba(255,255,255,.14);transform:rotate(6deg);z-index:2}
+.seal{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;border:3.5px solid var(--gold);background:radial-gradient(circle at 34% 30%,var(--magenta),var(--berry-deep));color:var(--cream);font-family:'Unbounded';font-weight:900;font-size:19px;display:grid;place-items:center;line-height:1.15;z-index:3;box-shadow:0 10px 26px rgba(0,0,0,.4);animation:sealPulse 2.2s ease-in-out infinite;transition:transform .2s}
+.seal small{display:block;font-family:'Manrope';font-weight:800;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+.seal:hover{transform:translate(-50%,-50%) scale(1.1)}
+@keyframes sealPulse{50%{box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 34px rgba(255,209,102,.65)}}
+
+/* ============ МОДАЛКИ ============ */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.3s}
+.modal.open{opacity:1;visibility:visible}
+.modal-scrim{position:absolute;inset:0;background:rgba(12,4,22,.76);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.modal-card{position:relative;width:min(620px,94vw);max-height:86vh;overflow-y:auto;border-radius:24px;transform:translateY(26px) scale(.95);transition:transform .35s cubic-bezier(.2,.8,.3,1.15)}
+.modal.open .modal-card{transform:none}
+.modal-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:none;background:rgba(42,10,51,.14);color:inherit;font-size:17px;font-weight:800;z-index:5;transition:.2s}
+.modal-x:hover{background:rgba(42,10,51,.28);transform:rotate(90deg)}
+.letter-paper{background:linear-gradient(170deg,#fff8ee,#ffedd8);color:#4a2340;padding:46px 40px 34px;border-top:8px solid;border-image:linear-gradient(90deg,var(--berry),var(--amber),var(--aqua)) 1;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.letter-paper .letter-title{font-family:'Caveat';font-weight:700;font-size:clamp(1.7rem,5vw,2.2rem);color:var(--berry-deep);margin-bottom:14px}
+.letter-paper p{font-family:'Caveat';font-weight:600;font-size:clamp(1.25rem,3.4vw,1.5rem);line-height:1.5;margin-bottom:12px}
+.letter-sign{text-align:right;color:var(--berry-deep);font-size:clamp(1.35rem,3.6vw,1.65rem)!important;margin-top:18px}
+.letter-stamp{position:absolute;top:18px;right:58px;font-size:30px;transform:rotate(10deg);opacity:.85}
+.letter-actions{display:flex;justify-content:center;margin-top:20px}
+.finale-card{background:linear-gradient(165deg,#3a1258,#241040);border:1.5px solid rgba(255,209,102,.45);padding:44px 34px 36px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 80px rgba(255,183,3,.2);color:var(--cream)}
+.finale-card .crown{font-size:64px;display:block;animation:crownBounce 1.6s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(255,209,102,.7))}
+@keyframes crownBounce{50%{transform:translateY(-9px) rotate(-5deg)}}
+.finale-card h2{font-family:'Unbounded';font-weight:900;font-size:clamp(1.4rem,4.4vw,2.1rem);margin:16px 0 12px;background:var(--grad-party);-webkit-background-clip:text;background-clip:text;color:transparent}
+.finale-card p{color:var(--muted);font-weight:600;line-height:1.65;max-width:440px;margin:0 auto}
+.fin-steps{display:flex;gap:10px;justify-content:center;margin:22px 0 26px}
+.fin-steps span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,var(--berry),var(--amber));box-shadow:0 0 18px rgba(255,46,138,.5);position:relative}
+.fin-steps span::after{content:'✓';position:absolute;right:-3px;top:-3px;width:16px;height:16px;font-size:10px;background:var(--mint);color:#08251a;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.finale-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ============ НЕБО / САЛЮТ ============ */
+.sky{position:relative;height:clamp(300px,48vh,440px);border-radius:26px;overflow:hidden;cursor:crosshair;border:1.5px solid rgba(76,201,240,.3);box-shadow:inset 0 0 90px rgba(76,201,240,.09),0 24px 60px rgba(0,0,0,.45);background:
+  radial-gradient(1.5px 1.5px at 12% 24%,#fff,transparent 60%),
+  radial-gradient(1px 1px at 28% 62%,rgba(255,255,255,.9),transparent 60%),
+  radial-gradient(2px 2px at 41% 18%,rgba(255,209,102,.95),transparent 60%),
+  radial-gradient(1px 1px at 55% 48%,#fff,transparent 60%),
+  radial-gradient(1.5px 1.5px at 66% 26%,rgba(76,201,240,.95),transparent 60%),
+  radial-gradient(1px 1px at 74% 66%,rgba(255,255,255,.85),transparent 60%),
+  radial-gradient(2px 2px at 86% 34%,rgba(255,79,216,.9),transparent 60%),
+  radial-gradient(1px 1px at 93% 72%,#fff,transparent 60%),
+  radial-gradient(1px 1px at 8% 78%,rgba(255,255,255,.8),transparent 60%),
+  radial-gradient(1.5px 1.5px at 34% 86%,rgba(255,209,102,.85),transparent 60%),
+  radial-gradient(1px 1px at 62% 84%,rgba(255,255,255,.8),transparent 60%),
+  linear-gradient(180deg,#0b0620,#1b0b38 70%,#241043)}
+.sky::after{content:'';position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 22% 42%,#fff,transparent 60%),radial-gradient(1px 1px at 48% 72%,rgba(255,209,102,.9),transparent 60%),radial-gradient(1.5px 1.5px at 78% 16%,rgba(255,255,255,.95),transparent 60%),radial-gradient(1px 1px at 90% 52%,rgba(76,201,240,.9),transparent 60%);animation:twinkle 2.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes twinkle{from{opacity:.25}to{opacity:1}}
+.sky-moon{position:absolute;top:18px;right:24px;font-size:38px;filter:drop-shadow(0 0 18px rgba(255,209,102,.6));pointer-events:none}
+.sky-hint{position:absolute;inset:0;display:grid;place-items:center;font-family:'Unbounded';font-weight:700;font-size:clamp(.95rem,2.6vw,1.25rem);color:rgba(255,246,234,.85);letter-spacing:2px;pointer-events:none;transition:opacity .6s;text-shadow:0 0 20px rgba(76,201,240,.6);animation:hintGlow 2.4s ease-in-out infinite}
+@keyframes hintGlow{50%{opacity:.55}}
+.sky.clicked .sky-hint{opacity:0;animation:none}
+
+/* ============ ДОК МІСІЙ ============ */
+.dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:rgba(24,8,40,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);z-index:65;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.dock-label{font-size:11.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.step{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:rgba(255,255,255,.07);border:1px solid transparent;position:relative;transition:.25s;filter:grayscale(.7);opacity:.65}
+.step:hover{transform:translateY(-3px);filter:none;opacity:1;border-color:var(--line)}
+.step.done{background:linear-gradient(135deg,var(--berry),var(--amber));box-shadow:0 0 18px rgba(255,46,138,.55);filter:none;opacity:1}
+.step.done::after{content:'✓';position:absolute;right:-2px;top:-2px;width:15px;height:15px;font-size:10px;background:var(--mint);color:#08251a;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.step.just{animation:stepPop .55s cubic-bezier(.2,.8,.3,1.4)}
+@keyframes stepPop{40%{transform:scale(1.35) rotate(-8deg)}100%{transform:none}}
+.dock-count{font-size:12.5px;color:var(--gold);font-weight:800;padding:0 2px;min-width:30px;text-align:center}
+
+/* ============ ФУТЕР ============ */
+footer{position:relative;z-index:1;text-align:center;padding:70px 20px 150px}
+footer .f-heart{font-size:44px;display:inline-block;animation:heartBeat 1.5s ease-in-out infinite;filter:drop-shadow(0 0 20px rgba(255,209,102,.5))}
+@keyframes heartBeat{0%,100%{transform:scale(1)}12%{transform:scale(1.18)}24%{transform:scale(1)}36%{transform:scale(1.12)}}
+footer h3{font-family:'Unbounded';font-weight:700;font-size:clamp(1.15rem,3.4vw,1.7rem);margin:16px 0 10px}
+footer p{color:var(--muted);font-weight:600;max-width:480px;margin:0 auto 24px;line-height:1.6}
+footer small{display:block;margin-top:26px;color:var(--muted);opacity:.7;font-size:12.5px}
+
+/* ============ АДАПТИВ ============ */
+@media (max-width:960px){.links a{padding:8px 9px;font-size:12.5px}.brand-txt{display:none}}
+@media (max-width:860px){
+  :root{--nav-h:122px}
+  .nav-inner{flex-wrap:wrap;row-gap:8px;padding:10px 14px}
+  .links{order:3;width:100%;overflow-x:auto;margin-left:0;padding-bottom:4px}
+  .links::-webkit-scrollbar{height:4px}
+  .links::-webkit-scrollbar-thumb{border:none}
+  .nav-actions{margin-left:auto}
+  .brand-txt{display:inline}
+}
+@media (max-width:640px){
+  .cb-label{display:none}
+  .deco:nth-child(n+5){display:none}
+  .section{padding:72px 16px}
+  .compl-card{padding:38px 22px 28px}
+  .letter-paper{padding:40px 24px 28px}
+  .dock-label{display:none}
+  .btn-blow{min-width:0;width:100%}
+}
+@media (max-width:480px){.s-label{display:none}.brand-txt{font-size:12px}}
+@media (prefers-reduced-motion:reduce){
+  .blob,.bokeh,.deco-in,.intro-deco,.mq-track,.b-float,.brand-cake,.scroll-hint{animation:none!important}
+  body.started .h1-name .lt{animation:ltIn .4s both;animation-delay:calc(var(--i)*.02s)}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="lock">
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i><div class="bokeh"></div></div>
+
+<!-- НАВІГАЦІЯ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#hero"><span class="brand-cake">🎂</span><span class="brand-txt">Свято <b>Ірини Леонідівни</b></span></a>
+    <nav class="links" aria-label="Розділи свята">
+      <a href="#tort" data-sec="tort">🎂 Торт</a>
+      <a href="#kulky" data-sec="kulky">🎈 Кульки</a>
+      <a href="#complimenty" data-sec="complimenty">✨ Компліменти</a>
+      <a href="#lyst" data-sec="lyst">💌 Лист</a>
+      <a href="#salyut" data-sec="salyut">🎆 Салют</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="soundBtn" class="sound-btn" aria-pressed="true" title="Увімкнути / вимкнути весь звук">
+        <span class="s-ico">🔊</span><span class="s-label">Звук</span><span class="s-dot"></span>
+      </button>
+      <button id="confettiBtn" class="btn btn-primary btn-sm">🎊<span class="cb-label">&nbsp;Конфеті</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ІНТРО -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Святковий подарунок">
+  <span class="intro-deco" style="left:8%;top:14%;--dur:5s">🎈</span>
+  <span class="intro-deco" style="right:10%;top:20%;--dur:6.5s;--del:.4s;font-size:42px">🎉</span>
+  <span class="intro-deco" style="left:14%;bottom:16%;--dur:7s;--del:.8s">✨</span>
+  <span class="intro-deco" style="right:12%;bottom:20%;--dur:5.6s;--del:.2s;font-size:40px">🎈</span>
+  <span class="intro-deco" style="left:44%;top:8%;--dur:6s;--del:1s;font-size:26px">🎀</span>
+  <div class="intro-card">
+    <span class="intro-tag">💌 Особлива святкова доставка</span>
+    <div class="gift" id="gift" role="button" tabindex="0" aria-label="Відкрити подарунок">
+      <div class="gift-lid"><div class="bow"><i></i></div></div>
+      <div class="gift-box"></div>
+    </div>
+    <h2>Для Ірини Леонідівни</h2>
+    <p>Усередині — ціле свято: торт бажань, кульки з побажаннями, компліменти, лист і персональний салют.</p>
+    <button id="openGiftBtn" class="btn btn-primary">🎁 Відкрити подарунок</button>
+    <span class="snd-note">🔊 Лунатиме святкова музика — вимкнути можна кнопкою зверху</span>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ГЕРОЙ -->
+  <section class="hero" id="hero" aria-label="Вітання">
+    <span class="deco" style="--x:6%;--y:20%;--depth:30px"><span class="deco-in" style="--dur:6s;--fs:46px">🎈</span></span>
+    <span class="deco" style="--x:88%;--y:22%;--depth:22px"><span class="deco-in" style="--dur:7s;--del:.5s;--fs:42px">🎉</span></span>
+    <span class="deco" style="--x:11%;--y:72%;--depth:16px"><span class="deco-in" style="--dur:5.5s;--del:.2s;--fs:36px">🌸</span></span>
+    <span class="deco" style="--x:82%;--y:68%;--depth:26px"><span class="deco-in" style="--dur:6.4s;--del:.9s;--fs:34px">✨</span></span>
+    <span class="deco" style="--x:48%;--y:11%;--depth:12px"><span class="deco-in" style="--dur:7.4s;--del:.4s;--fs:30px">🎀</span></span>
+    <span class="deco" style="--x:92%;--y:80%;--depth:18px"><span class="deco-in" style="--dur:6.8s;--del:1.1s;--fs:40px">💐</span></span>
+    <span class="deco" style="--x:26%;--y:84%;--depth:20px"><span class="deco-in" style="--dur:5.8s;--del:.7s;--fs:32px">🎈</span></span>
+    <div class="hero-inner">
+      <span class="eyebrow rise" style="--d:.1s">✨ Сьогодні особливий день ✨</span>
+      <h1>
+        <span class="h1-line rise" style="--d:.25s">З Днем народження,</span>
+        <span class="h1-name" id="heroName" data-text="Ірино Леонідівно!"></span>
+      </h1>
+      <p class="hero-sub rise" style="--d:1.1s">Сьогодні світ святкує Вас — яскраву, мудру, неймовірну. Нехай кожна мить нового року життя дарує радість, тепло і натхнення! 💖</p>
+      <div class="hero-ctas rise" style="--d:1.3s">
+        <a class="btn btn-primary" href="#tort">🎂 Задути свічки</a>
+        <button class="btn btn-ghost" id="heroConfetti">🎊 Конфеті-дощ</button>
+      </div>
+    </div>
+    <span class="scroll-hint rise" style="--d:1.7s">гортайте вниз — свято починається ⌄</span>
+  </section>
+
+  <!-- СТРІЧКА -->
+  <div class="marquee" aria-hidden="true">
+    <div class="mq-track">
+      <span>З ДНЕМ НАРОДЖЕННЯ ✦ ІРИНО ЛЕОНІДІВНО ✦ ЩАСТЯ ✦ НАТХНЕННЯ ✦ КРАСИ ✦ РАДОСТІ ✦ ТЕПЛА ✦ З ДНЕМ НАРОДЖЕННЯ ✦ ІРИНО ЛЕОНІДІВНО ✦ ЩАСТЯ ✦ НАТХНЕННЯ ✦ КРАСИ ✦ РАДОСТІ ✦ ТЕПЛА ✦&nbsp;</span>
+      <span>З ДНЕМ НАРОДЖЕННЯ ✦ ІРИНО ЛЕОНІДІВНО ✦ ЩАСТЯ ✦ НАТХНЕННЯ ✦ КРАСИ ✦ РАДОСТІ ✦ ТЕПЛА ✦ З ДНЕМ НАРОДЖЕННЯ ✦ ІРИНО ЛЕОНІДІВНО ✦ ЩАСТЯ ✦ НАТХНЕННЯ ✦ КРАСИ ✦ РАДОСТІ ✦ ТЕПЛА ✦&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ТОРТ -->
+  <section id="tort" class="section sec-cake" aria-labelledby="tortTitle">
+    <div class="sec-head reveal">
+      <span class="pill">🍰 Місія №2 · Солодкий момент</span>
+      <h2 id="tortTitle">Торт бажань</h2>
+      <p>П'ять свічок — п'ять мрій. Клацайте по свічках або утримуйте кнопку, щоб дмухнути, — і загадуйте найзаповітніше!</p>
+    </div>
+    <div class="cake-stage reveal" id="cakeStage" style="--d:.1s">
+      <div class="cake-glow"></div>
+      <span class="wind"></span><span class="wind"></span><span class="wind"></span>
+      <svg viewBox="0 0 540 430" role="img" aria-label="Святковий торт із п'ятьма свічками">
+        <defs>
+          <linearGradient id="gT1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5fae"/><stop offset="1" stop-color="#d61b74"/></linearGradient>
+          <linearGradient id="gT2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3dd"/><stop offset="1" stop-color="#ffd9a8"/></linearGradient>
+          <linearGradient id="gT3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b18cff"/><stop offset="1" stop-color="#8a5cf5"/></linearGradient>
+          <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43195f"/><stop offset="1" stop-color="#241040"/></linearGradient>
+          <radialGradient id="gFlame" cx="0.5" cy="0.72" r="0.75"><stop offset="0" stop-color="#fff8d6"/><stop offset="0.55" stop-color="#ffd166"/><stop offset="1" stop-color="#ff8c00"/></radialGradient>
+          <radialGradient id="gHalo"><stop offset="0" stop-color="rgba(255,196,70,0.6)"/><stop offset="1" stop-color="rgba(255,196,70,0)"/></radialGradient>
+          <pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="8" height="8" fill="#ff6b35"/><rect width="4" height="8" fill="#ffd166"/>
+          </pattern>
+        </defs>
+        <ellipse cx="270" cy="400" rx="228" ry="24" fill="rgba(0,0,0,0.35)"/>
+        <ellipse cx="270" cy="393" rx="212" ry="26" fill="url(#gPlate)"/>
+        <ellipse cx="270" cy="390" rx="212" ry="24" fill="none" stroke="#ffd166" stroke-opacity="0.5" stroke-width="2"/>
+        <!-- ярус 1 -->
+        <rect x="120" y="300" width="300" height="95" rx="14" fill="url(#gT1)"/>
+        <rect x="120" y="300" width="300" height="16" rx="8" fill="#fff3dd"/>
+        <ellipse cx="140" cy="318" rx="9" ry="13" fill="#fff3dd"/><ellipse cx="176" cy="320" rx="9" ry="17" fill="#fff3dd"/>
+        <ellipse cx="212" cy="318" rx="9" ry="11" fill="#fff3dd"/><ellipse cx="248" cy="321" rx="9" ry="18" fill="#fff3dd"/>
+        <ellipse cx="284" cy="318" rx="9" ry="12" fill="#fff3dd"/><ellipse cx="320" cy="320" rx="9" ry="16" fill="#fff3dd"/>
+        <ellipse cx="356" cy="318" rx="9" ry="11" fill="#fff3dd"/><ellipse cx="396" cy="320" rx="9" ry="15" fill="#fff3dd"/>
+        <path d="M160 355 c-6 -8 -16 -2 -12 7 c3 6 12 10 12 10 c0 0 9 -4 12 -10 c4 -9 -6 -15 -12 -7z" fill="#ffd166"/>
+        <path d="M380 355 c-6 -8 -16 -2 -12 7 c3 6 12 10 12 10 c0 0 9 -4 12 -10 c4 -9 -6 -15 -12 -7z" fill="#ffd166"/>
+        <text x="270" y="368" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="700" font-size="22" fill="#fff3dd">І ✦ Л</text>
+        <!-- ярус 2 -->
+        <rect x="160" y="225" width="220" height="80" rx="12" fill="url(#gT2)"/>
+        <rect x="160" y="225" width="220" height="14" rx="7" fill="#ff5fae"/>
+        <ellipse cx="178" cy="240" rx="8" ry="12" fill="#ff5fae"/><ellipse cx="212" cy="242" rx="8" ry="15" fill="#ff5fae"/>
+        <ellipse cx="246" cy="240" rx="8" ry="10" fill="#ff5fae"/><ellipse cx="294" cy="242" rx="8" ry="14" fill="#ff5fae"/>
+        <ellipse cx="330" cy="240" rx="8" ry="11" fill="#ff5fae"/><ellipse cx="362" cy="241" rx="8" ry="14" fill="#ff5fae"/>
+        <circle cx="185" cy="278" r="5" fill="#22e0c9"/><circle cx="215" cy="285" r="5" fill="#ff2e8a"/>
+        <circle cx="245" cy="278" r="5" fill="#9d6bff"/><circle cx="295" cy="278" r="5" fill="#ffb703"/>
+        <circle cx="325" cy="285" r="5" fill="#22e0c9"/><circle cx="355" cy="278" r="5" fill="#ff2e8a"/>
+        <circle cx="182" cy="222" r="7" fill="#ff4757"/><path d="M182 215 q4 -8 9 -10" stroke="#7a4a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <circle cx="358" cy="222" r="7" fill="#ff4757"/><path d="M358 215 q4 -8 9 -10" stroke="#7a4a2a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- ярус 3 -->
+        <rect x="195" y="160" width="150" height="70" rx="10" fill="url(#gT3)"/>
+        <rect x="195" y="160" width="150" height="13" rx="6" fill="#fff3dd"/>
+        <ellipse cx="210" cy="174" rx="7" ry="11" fill="#fff3dd"/><ellipse cx="240" cy="176" rx="7" ry="14" fill="#fff3dd"/>
+        <ellipse cx="270" cy="174" rx="7" ry="10" fill="#fff3dd"/><ellipse cx="300" cy="176" rx="7" ry="13" fill="#fff3dd"/>
+        <ellipse cx="330" cy="174" rx="7" ry="10" fill="#fff3dd"/>
+        <circle cx="218" cy="205" r="4" fill="#ffd166"/><circle cx="252" cy="210" r="4" fill="#ffd166"/>
+        <circle cx="288" cy="210" r="4" fill="#ffd166"/><circle cx="322" cy="205" r="4" fill="#ffd166"/>
+        <!-- свічки -->
+        <g class="candle" data-i="0" style="--i:0" transform="translate(210,116)" tabindex="0" role="button" aria-pressed="false" aria-label="Свічка бажання 1 — натисніть, щоб задути або запалити">
+          <rect x="-13" y="-38" width="26" height="86" fill="rgba(0,0,0,0)" pointer-events="all"/>
+          <rect x="-6" y="0" width="12" height="44" rx="3" fill="url(#stripe)" stroke="#d94a1a" stroke-width="0.6"/>
+          <line x1="0" y1="-1" x2="0" y2="-6" stroke="#5a3a1a" stroke-width="2"/>
+          <path class="smoke" d="M0 -8 q6 -8 0 -16 q-6 -8 0 -16" stroke="#e9d9f2" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <g class="flame"><circle class="halo" cx="0" cy="-15" r="21" fill="url(#gHalo)"/><path d="M0 -5 C7 -13 7 -23 0 -32 C-7 -23 -7 -13 0 -5z" fill="url(#gFlame)"/><path d="M0 -8 C3.5 -13 3.5 -18 0 -23 C-3.5 -18 -3.5 -13 0 -8z" fill="#fff8e1" opacity="0.95"/></g>
+        </g>
+        <g class="candle" data-i="1" style="--i:1" transform="translate(240,116)" tabindex="0" role="button" aria-pressed="false" aria-label="Свічка бажання 2 — натисніть, щоб задути або запалити">
+          <rect x="-13" y="-38" width="26" height="86" fill="rgba(0,0,0,0)" pointer-events="all"/>
+          <rect x="-6" y="0" width="12" height="44" rx="3" fill="url(#stripe)" stroke="#d94a1a" stroke-width="0.6"/>
+          <line x1="0" y1="-1" x2="0" y2="-6" stroke="#5a3a1a" stroke-width="2"/>
+          <path class="smoke" d="M0 -8 q6 -8 0 -16 q-6 -8 0 -16" stroke="#e9d9f2" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <g class="flame"><circle class="halo" cx="0" cy="-15" r="21" fill="url(#gHalo)"/><path d="M0 -5 C7 -13 7 -23 0 -32 C-7 -23 -7 -13 0 -5z" fill="url(#gFlame)"/><path d="M0 -8 C3.5 -13 3.5 -18 0 -23 C-3.5 -18 -3.5 -13 0 -8z" fill="#fff8e1" opacity="0.95"/></g>
+        </g>
+        <g class="candle" data-i="2" style="--i:2" transform="translate(270,112)" tabindex="0" role="button" aria-pressed="false" aria-label="Свічка бажання 3 — натисніть, щоб задути або запалити">
+          <rect x="-13" y="-38" width="26" height="90" fill="rgba(0,0,0,0)" pointer-events="all"/>
+          <rect x="-6" y="0" width="12" height="48" rx="3" fill="url(#stripe)" stroke="#d94a1a" stroke-width="0.6"/>
+          <line x1="0" y1="-1" x2="0" y2="-6" stroke="#5a3a1a" stroke-width="2"/>
+          <path class="smoke" d="M0 -8 q6 -8 0 -16 q-6 -8 0 -16" stroke="#e9d9f2" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <g class="flame"><circle class="halo" cx="0" cy="-15" r="21" fill="url(#gHalo)"/><path d="M0 -5 C7 -13 7 -23 0 -32 C-7 -23 -7 -13 0 -5z" fill="url(#gFlame)"/><path d="M0 -8 C3.5 -13 3.5 -18 0 -23 C-3.5 -18 -3.5 -13 0 -8z" fill="#fff8e1" opacity="0.95"/></g>
+        </g>
+        <g class="candle" data-i="3" style="--i:3" transform="translate(300,116)" tabindex="0" role="button" aria-pressed="false" aria-label="Свічка бажання 4 — натисніть, щоб задути або запалити">
+          <rect x="-13" y="-38" width="26" height="86" fill="rgba(0,0,0,0)" pointer-events="all"/>
+          <rect x="-6" y="0" width="12" height="44" rx="3" fill="url(#stripe)" stroke="#d94a1a" stroke-width="0.6"/>
+          <line x1="0" y1="-1" x2="0" y2="-6" stroke="#5a3a1a" stroke-width="2"/>
+          <path class="smoke" d="M0 -8 q6 -8 0 -16 q-6 -8 0 -16" stroke="#e9d9f2" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <g class="flame"><circle class="halo" cx="0" cy="-15" r="21" fill="url(#gHalo)"/><path d="M0 -5 C7 -13 7 -23 0 -32 C-7 -23 -7 -13 0 -5z" fill="url(#gFlame)"/><path d="M0 -8 C3.5 -13 3.5 -18 0 -23 C-3.5 -18 -3.5 -13 0 -8z" fill="#fff8e1" opacity="0.95"/></g>
+        </g>
+        <g class="candle" data-i="4" style="--i:4" transform="translate(330,116)" tabindex="0" role="button" aria-pressed="false" aria-label="Свічка бажання 5 — натисніть, щоб задути або запалити">
+          <rect x="-13" y="-38" width="26" height="86" fill="rgba(0,0,0,0)" pointer-events="all"/>
+          <rect x="-6" y="0" width="12" height="44" rx="3" fill="url(#stripe)" stroke="#d94a1a" stroke-width="0.6"/>
+          <line x1="0" y1="-1" x2="0" y2="-6" stroke="#5a3a1a" stroke-width="2"/>
+          <path class="smoke" d="M0 -8 q6 -8 0 -16 q-6 -8 0 -16" stroke="#e9d9f2" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <g class="flame"><circle class="halo" cx="0" cy="-15" r="21" fill="url(#gHalo)"/><path d="M0 -5 C7 -13 7 -23 0 -32 C-7 -23 -7 -13 0 -5z" fill="url(#gFlame)"/><path d="M0 -8 C3.5 -13 3.5 -18 0 -23 C-3.5 -18 -3.5 -13 0 -8z" fill="#fff8e1" opacity="0.95"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="cake-wish" id="cakeWish" hidden>✨ Бажання загадано!<br>Нехай усе задумане обов'язково здійсниться ✨</div>
+    <div class="toolbar reveal" style="--d:.2s">
+      <button id="blowBtn" class="btn btn-primary btn-blow"><span class="blow-fill" id="blowFill"></span><span class="blow-label">💨 Утримуйте, щоб дмухнути</span></button>
+      <button id="relightBtn" class="btn btn-ghost" hidden>🔥 Запалити свічки знову</button>
+    </div>
+    <p class="hint reveal" style="--d:.3s">💡 Свічку можна запалити назад — просто клацніть по ній</p>
+  </section>
+
+  <!-- КУЛЬКИ -->
+  <section id="kulky" class="section sec-balloons" aria-labelledby="kulkyTitle">
+    <div class="sec-head reveal">
+      <span class="pill">🎈 Місія №3 · Повітряна пошта</span>
+      <h2 id="kulkyTitle">Кульки з побажаннями</h2>
+      <p>У кожній кульці сховане особливе побажання. Лопніть щонайменше п'ять — і нехай вони здійсняться!</p>
+    </div>
+    <div class="balloon-field reveal" id="balloonField" style="--d:.1s"></div>
+    <div class="toolbar reveal" style="--d:.15s">
+      <span class="chip" id="wishCount">💝 Зібрано: 0 / 8</span>
+      <button id="reinflateBtn" class="btn btn-ghost btn-sm" hidden>🎈 Надути нові кульки</button>
+    </div>
+    <div class="banner" id="balloonBanner" hidden>💫 Усі побажання зібрано! Ви — чемпіонка свята!</div>
+    <div class="wish-grid reveal" id="wishGrid" style="--d:.2s">
+      <p class="empty" id="wishEmpty">Тут з'являться Ваші побажання — лопніть першу кульку! 🎈</p>
+    </div>
+  </section>
+
+  <!-- КОМПЛІМЕНТИ -->
+  <section id="complimenty" class="section sec-compl" aria-labelledby="complTitle">
+    <div class="sec-head reveal">
+      <span class="pill">💫 Щоденна доза тепла</span>
+      <h2 id="complTitle">Комплімент-машина</h2>
+      <p>Натискайте кнопку — і отримуйте щиру правду про себе. Попереджаємо: викликає усмішку!</p>
+    </div>
+    <div class="compl-card reveal" id="complCard" style="--d:.1s">
+      <p id="complText">Ваша усмішка здатна освітити навіть найпохмуріший день ☀️</p>
+      <div class="compl-meta">Комплімент №<b id="complNum">1</b> · правдивість 100% · оскарженню не підлягає</div>
+    </div>
+    <div class="toolbar reveal" style="--d:.2s">
+      <button id="complBtn" class="btn btn-primary">✨ Ще комплімент</button>
+    </div>
+  </section>
+
+  <!-- ЛИСТ -->
+  <section id="lyst" class="section sec-letter" aria-labelledby="lystTitle">
+    <div class="sec-head reveal">
+      <span class="pill">📮 Місія №4 · Особиста пошта</span>
+      <h2 id="lystTitle">Лист для Вас</h2>
+      <p>Хтось дуже старанно підбирав найкращі слова. Відкрийте конверт — там тепло, яке зігріває!</p>
+    </div>
+    <div class="env-wrap reveal" style="--d:.1s">
+      <div class="env" id="envCard" role="button" tabindex="0" aria-label="Відкрити святкового листа">
+        <span class="env-stamp">🎂</span>
+        <span class="env-address">Кому: Ірині Леонідівні<br>Куди: просто в серце 💘</span>
+        <button class="seal" id="sealBtn">І.Л.<small>відкрити</small></button>
+      </div>
+    </div>
+    <p class="hint reveal" style="--d:.2s">✉️ Доставлено святковою поштою — без затримок, з любов'ю</p>
+  </section>
+
+  <!-- САЛЮТ -->
+  <section id="salyut" class="section sec-sky" aria-labelledby="salyutTitle">
+    <div class="sec-head reveal">
+      <span class="pill">🌌 Місія №5 · Фінал свята</span>
+      <h2 id="salyutTitle">Небо бажань</h2>
+      <p>Клацайте будь-де на цьому небі — там розквітне святковий салют. Або влаштуйте великий залп однією кнопкою!</p>
+    </div>
+    <div class="sky reveal" id="sky" style="--d:.1s" role="button" tabindex="0" aria-label="Нічне небо — натисніть, щоб запустити феєрверк">
+      <span class="sky-moon">🌙</span>
+      <span class="sky-hint">✦ клацніть будь-де на цьому небі ✦</span>
+    </div>
+    <div class="toolbar reveal" style="--d:.2s">
+      <button id="volleyBtn" class="btn btn-primary">🎆 Великий салют</button>
+      <span class="chip" id="rocketChip">🚀 Ракет: 0</span>
+    </div>
+  </section>
+
+  <footer>
+    <span class="f-heart">💛</span>
+    <h3>З любов'ю — для Ірини Леонідівни</h3>
+    <p>Нехай цей рік буде найяскравішим, а кожен день дарує привід для щирої усмішки!</p>
+    <button id="resetBtn" class="btn btn-ghost">↺ Пройти свято ще раз</button>
+    <small>Зроблено з теплом, конфеті та дрібкою магії ✨</small>
+  </footer>
+</main>
+
+<!-- ДОК МІСІЙ -->
+<div class="dock" id="dock" role="group" aria-label="Святкові місії">
+  <span class="dock-label">Місії</span>
+  <button class="step" data-q="gift" data-target="#hero" title="Місія 1: відкрити подарунок">🎁</button>
+  <button class="step" data-q="candles" data-target="#tort" title="Місія 2: задути свічки">🕯️</button>
+  <button class="step" data-q="balloons" data-target="#kulky" title="Місія 3: лопнути 5 кульок">🎈</button>
+  <button class="step" data-q="letter" data-target="#lyst" title="Місія 4: прочитати листа">💌</button>
+  <button class="step" data-q="sky" data-target="#salyut" title="Місія 5: запустити 3 ракети">🎆</button>
+  <span class="dock-count" id="dockCount">0/5</span>
+</div>
+
+<!-- МОДАЛКА: ЛИСТ -->
+<div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Святковий лист">
+  <div class="modal-scrim" data-close></div>
+  <div class="modal-card letter-paper">
+    <button class="modal-x" id="letterClose" data-close aria-label="Закрити листа">✕</button>
+    <span class="letter-stamp">💌</span>
+    <h3 class="letter-title">Дорога Ірино Леонідівно! 💐</h3>
+    <p>Сьогодні особливий день — день, коли світ став трішки кращим, бо в ньому з'явилися Ви.</p>
+    <p>Дякуємо Вам за тепло, яким Ви ділитеся так щедро, за мудрість, що не повчає, а надихає, за усмішку, від якої розходяться будь-які хмари.</p>
+    <p>Бажаємо Вам міцного здоров'я, невичерпної енергії, яскравих подорожей і затишних вечорів. Нехай мрії здійснюються легко, а поруч завжди будуть ті, хто любить і цінує Вас.</p>
+    <p>І пам'ятайте: найкраще — попереду! ✨</p>
+    <p class="letter-sign">З любов'ю та найщирішими побажаннями 💛</p>
+    <div class="letter-actions">
+      <button class="btn btn-primary" id="heartsBtn" data-autofocus>💖 Надіслати сердечко у відповідь</button>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА: ФІНАЛ -->
+<div class="modal" id="finaleModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Свято вдалося">
+  <div class="modal-scrim" data-close></div>
+  <div class="modal-card finale-card">
+    <span class="crown">👑</span>
+    <h2>Свято вдалося на всі 100%!</h2>
+    <p>Подарунок відкрито, свічки задмухано, побажання зібрано, листа прочитано, салют влаштовано. Ірино Леонідівно, нехай увесь рік буде таким же яскравим, як це свято!</p>
+    <div class="fin-steps" aria-hidden="true"><span>🎁</span><span>🕯️</span><span>🎈</span><span>💌</span><span>🎆</span></div>
+    <div class="finale-actions">
+      <button class="btn btn-primary" id="finaleAgain" data-autofocus>↺ Святкувати ще раз</button>
+      <button class="btn btn-ghost" id="finaleContinue">🎉 Продовжити свято</button>
+    </div>
+  </div>
+</div>
+
+<noscript><div style="position:fixed;inset:0;z-index:200;background:#22093a;color:#fff6ea;display:grid;place-items:center;text-align:center;padding:30px;font-family:sans-serif"><div><h1 style="margin-bottom:14px">З Днем народження, Ірино Леонідівно! 🎂💐</h1><p>Щастя, здоров'я, натхнення та здійснення всіх мрій! Увімкніть JavaScript, щоб побачити інтерактивне свято ✨</p></div></div></noscript>
+
+<script>
+"use strict";
+/* ================= ХЕЛПЕРИ ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const rand=(a,b)=>a+Math.random()*(b-a);
+const randi=n=>Math.floor(Math.random()*n);
+const pick=a=>a[randi(a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=randi(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const RED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= ДАНІ СВЯТА ================= */
+const COLORS=["#ff2e8a","#ffb703","#22e0c9","#ff6b35","#9d6bff","#4cc9f0","#ffd166","#ff4fd8","#baf24a"];
+const ROCKET_COLORS=["#ff2e8a","#ffb703","#22e0c9","#9d6bff","#4cc9f0","#ff6b35"];
+const LETTER_COLORS=["#ffd166","#ff4fd8","#22e0c9","#9d6bff","#ff6b35","#4cc9f0","#ffb703","#baf24a"];
+const BALLOON_PAIRS=[["#ff4fd8","#c81d8f"],["#ffb703","#e08900"],["#22e0c9","#0ea896"],["#ff6b35","#d94a1a"],["#9d6bff","#6d3fd6"],["#4cc9f0","#1f9ed1"],["#ff2e8a","#c2186b"],["#baf24a","#8fc31f"]];
+const BEMOJI=["🎁","✨","💝","🌟","🎀","💫","🌈","❓"];
+const WISHES=[
+ {t:"Міцного здоров'я та енергії на всі Ваші задуми!",e:"💪"},
+ {t:"Щоб кожен ранок починався з усмішки й аромату улюбленої кави.",e:"☕"},
+ {t:"Яскравих подорожей і краєвидів, від яких перехоплює подих.",e:"🌍"},
+ {t:"Затишних вечорів, теплих розмов і найрідніших поруч.",e:"🏡"},
+ {t:"Щоб мрії здійснювалися швидше, ніж Ви встигаєте їх загадувати.",e:"⭐"},
+ {t:"Натхнення, яке не закінчується, і сил, які не вичерпуються.",e:"🎨"},
+ {t:"Квітів без приводу і компліментів щодня.",e:"💐"},
+ {t:"Щоб у серці завжди цвіла весна, а в домі панував затишок.",e:"🌸"},
+ {t:"Друзів, з якими і в свята, і в будні легко та радісно.",e:"🥂"},
+ {t:"Смачних пригод, нових рецептів і солодких моментів.",e:"🍰"},
+ {t:"Гармонії в душі та спокою в серці.",e:"🕊️"},
+ {t:"Щоб удача супроводжувала Вас у кожній справі.",e:"🍀"},
+ {t:"Море приводів для щирої радості та сміху.",e:"😄"},
+ {t:"Краси в усьому: у людях, у світі, у кожному дні.",e:"🌷"}
+];
+const COMPL=[
+ "Ваша усмішка здатна освітити навіть найпохмуріший день ☀️",
+ "Ви вмієте перетворювати звичайний день на маленьке свято 🎉",
+ "Ваше тепло відчувається ще до першого сказаного слова 💛",
+ "З Вами поруч хочеться мріяти сміливіше ✨",
+ "Ви — доказ того, що чарівність не має сезону 🌷",
+ "Вашій енергії позаздрила б ціла електростанція ⚡",
+ "Ви слухаєте так, що хочеться розповідати ще й ще 🫶",
+ "Ваш сміх — найкращий саундтрек будь-якої зустрічі 🎶",
+ "Ви надихаєте бути кращими — просто тим, що Ви є 🌟",
+ "Ваш смак бездоганний — у речах, словах і вчинках 👌",
+ "Поруч із Вами навіть понеділок здається п'ятницею 😄",
+ "Ви вмієте підтримати так, що виростають крила 🕊️",
+ "Ваша мудрість — скарб, а почуття гумору — суперсила 🦸‍♀️",
+ "Світ стає добрішим, коли Ви в ньому усміхаєтесь 🌍"
+];
+
+/* ================= ПОЛНОЕКРАННЕ ПОЛОТНО: КОНФЕТІ + САЛЮТ ================= */
+const cv=$("#fx"), cx=cv.getContext("2d");
+let W=0,H=0;
+function resize(){
+  const dpr=Math.min(window.devicePixelRatio||1,1.8);
+  W=innerWidth;H=innerHeight;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  cv.style.width=W+"px";cv.style.height=H+"px";
+  cx.setTransform(dpr,0,0,dpr,0,0);
+}
+addEventListener("resize",resize);resize();
+
+const confetti=[],sparks=[],rockets=[],flashes=[];
+const trim=(a,m)=>{if(a.length>m)a.splice(0,a.length-m);};
+
+function burst(x,y,n=60,pow=1){
+  n=RED?Math.ceil(n/2):n;
+  for(let i=0;i<n;i++){
+    const a=rand(0,Math.PI*2),sp=rand(120,420)*pow;
+    confetti.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-rand(120,320)*pow,rot:rand(0,6.3),vr:rand(-7,7),
+      w:rand(5,9),h:rand(8,14),c:pick(COLORS),sh:pick(["r","r","r","c","h","s"]),life:0,ttl:rand(2.2,3.4),
+      fl:rand(20,60),fq:rand(4,9),sd:rand(0,9)});
+  }
+  trim(confetti,700);
+}
+function rain(n=120){
+  n=RED?Math.ceil(n/2):n;
+  for(let i=0;i<n;i++){
+    confetti.push({x:rand(0,W),y:rand(-H*.3,-10),vx:rand(-45,45),vy:rand(60,200),rot:rand(0,6.3),vr:rand(-6,6),
+      w:rand(5,9),h:rand(8,14),c:pick(COLORS),sh:pick(["r","r","c","h","s"]),life:0,ttl:rand(3,4.6),
+      fl:rand(25,70),fq:rand(3,7),sd:rand(0,9)});
+  }
+  trim(confetti,700);
+}
+function burstHearts(x,y){
+  for(let i=0;i<14;i++){
+    confetti.push({x,y,vx:rand(-130,130),vy:-rand(220,420),rot:rand(-.5,.5),vr:rand(-3,3),
+      w:rand(6,10),h:rand(8,12),c:pick(["#ff2e8a","#ff4fd8","#ff6b8f","#ffd166"]),sh:"h",life:0,ttl:rand(1.6,2.5),
+      fl:rand(15,40),fq:rand(4,8),sd:rand(0,9)});
+  }
+  trim(confetti,700);
+}
+function trailSpark(x,y){
+  sparks.push({x,y,vx:rand(-16,16),vy:rand(-36,-8),life:0,ttl:rand(.4,.6),size:rand(1.2,2.4),
+    c:pick(["#ffd166","#fff6ea","#ff4fd8"]),g:-26,tw:rand(0,9)});
+  trim(sparks,1100);
+}
+function explode(x,y,base){
+  flashes.push({x,y,life:0,ttl:.28,r:rand(60,95),c:base});
+  const n=RED?46:78;
+  for(let i=0;i<n;i++){
+    const a=rand(0,Math.PI*2),sp=rand(70,300);
+    sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0,ttl:rand(1,1.9),size:rand(1.6,3.2),
+      c:Math.random()<.72?base:pick(["#ffd166","#fff6ea"]),g:120,tw:rand(0,9)});
+  }
+  trim(sparks,1100);
+  AudioSys.crackle();
+}
+function heartPath(s){
+  cx.beginPath();
+  cx.moveTo(0,s*.9);
+  cx.bezierCurveTo(-s*1.2,s*.1,-s*.7,-s*.7,0,-s*.2);
+  cx.bezierCurveTo(s*.7,-s*.7,s*1.2,s*.1,0,s*.9);
+  cx.closePath();
+}
+function starPath(s){
+  cx.beginPath();
+  for(let i=0;i<10;i++){
+    const r=i%2?s*.45:s, a=i*Math.PI/5-Math.PI/2;
+    i?cx.lineTo(Math.cos(a)*r,Math.sin(a)*r):cx.moveTo(Math.cos(a)*r,Math.sin(a)*r);
+  }
+  cx.closePath();
+}
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!document.hidden){
+    /* оновлення */
+    for(let i=rockets.length-1;i>=0;i--){
+      const r=rockets[i];r.y+=r.vy*dt;
+      sparks.push({x:r.x+rand(-2,2),y:r.y,vx:rand(-18,18),vy:rand(20,60),life:0,ttl:.32,size:1.6,c:"#ffd166",g:40,tw:rand(0,9)});
+      if(r.y<=r.ty){explode(r.x,r.y,r.c);rockets.splice(i,1);}
+    }
+    for(let i=confetti.length-1;i>=0;i--){
+      const c=confetti[i];c.life+=dt;
+      c.vy+=430*dt;c.vx*=(1-1.2*dt);
+      c.x+=c.vx*dt+Math.sin(c.life*c.fq+c.sd)*c.fl*dt;
+      c.y+=c.vy*dt;c.rot+=c.vr*dt;
+      if(c.life>c.ttl||c.y>H+50)confetti.splice(i,1);
+    }
+    for(let i=sparks.length-1;i>=0;i--){
+      const s=sparks[i];s.life+=dt;
+      s.vx*=(1-1.5*dt);s.vy+=s.g*dt;
+      s.x+=s.vx*dt;s.y+=s.vy*dt;
+      if(s.life>s.ttl)sparks.splice(i,1);
+    }
+    for(let i=flashes.length-1;i>=0;i--){flashes[i].life+=dt;if(flashes[i].life>flashes[i].ttl)flashes.splice(i,1);}
+    trim(sparks,1100);
+    /* малювання */
+    cx.clearRect(0,0,W,H);
+    for(const c of confetti){
+      const a=c.life<c.ttl-.5?1:Math.max(0,(c.ttl-c.life)/.5);
+      cx.save();cx.translate(c.x,c.y);cx.rotate(c.rot);cx.globalAlpha=a;cx.fillStyle=c.c;
+      if(c.sh==="r")cx.fillRect(-c.w/2,-c.h/2,c.w,c.h);
+      else if(c.sh==="c"){cx.beginPath();cx.arc(0,0,c.w*.45,0,6.3);cx.fill();}
+      else if(c.sh==="h"){heartPath(c.w*.7);cx.fill();}
+      else{starPath(c.w*.7);cx.fill();}
+      cx.restore();
+    }
+    cx.globalCompositeOperation="lighter";
+    for(const f of flashes){
+      const t=f.life/f.ttl,r=10+t*f.r;
+      const g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,r);
+      g.addColorStop(0,"rgba(255,255,255,0.9)");g.addColorStop(.3,f.c);g.addColorStop(1,"rgba(0,0,0,0)");
+      cx.globalAlpha=(1-t)*.7;cx.fillStyle=g;cx.beginPath();cx.arc(f.x,f.y,r,0,6.3);cx.fill();
+    }
+    for(const s of sparks){
+      const a=Math.max(0,1-s.life/s.ttl),tw=.65+.35*Math.sin(s.life*32+s.tw);
+      cx.globalAlpha=a*tw;cx.fillStyle=s.c;
+      cx.beginPath();cx.arc(s.x,s.y,s.size*(.5+.5*a),0,6.3);cx.fill();
+    }
+    for(const r of rockets){
+      cx.globalAlpha=.65;cx.fillStyle=r.c;cx.beginPath();cx.arc(r.x,r.y,5.5,0,6.3);cx.fill();
+      cx.globalAlpha=1;cx.fillStyle="#fff6ea";cx.beginPath();cx.arc(r.x,r.y,2.6,0,6.3);cx.fill();
+    }
+    cx.globalCompositeOperation="source-over";cx.globalAlpha=1;
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+/* ================= ЗВУК (WebAudio, усе синтезовано) ================= */
+let actx=null,master=null,musicGain=null,sfxGain=null,echoSend=null,noiseBuf=null;
+let muted=false,musicTimer=null,started=false;
+const BEAT=.5;
+const N={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,C6:1046.5};
+const MELODY=[
+ [N.G4,.75],[N.G4,.25],[N.A4,1],[N.G4,1],[N.C5,1],[N.B4,1.9],
+ [N.G4,.75],[N.G4,.25],[N.A4,1],[N.G4,1],[N.D5,1],[N.C5,1.9],
+ [N.G4,.75],[N.G4,.25],[N.G5,1],[N.E5,1],[N.C5,1],[N.B4,1],[N.A4,1.9],
+ [N.F5,.75],[N.F5,.25],[N.E5,1],[N.C5,1],[N.D5,1],[N.C5,2.2]
+];
+function initAudio(){
+  if(actx)return;
+  try{
+    actx=new (window.AudioContext||window.webkitAudioContext)();
+    master=actx.createGain();master.gain.value=muted?0:.9;master.connect(actx.destination);
+    musicGain=actx.createGain();musicGain.gain.value=.5;musicGain.connect(master);
+    sfxGain=actx.createGain();sfxGain.gain.value=.9;sfxGain.connect(master);
+    echoSend=actx.createGain();echoSend.gain.value=.16;
+    const delay=actx.createDelay(1);delay.delayTime.value=.29;
+    const fb=actx.createGain();fb.gain.value=.32;
+    const wet=actx.createGain();wet.gain.value=.4;
+    echoSend.connect(delay);delay.connect(fb);fb.connect(delay);delay.connect(wet);wet.connect(musicGain);
+    noiseBuf=actx.createBuffer(1,actx.sampleRate,actx.sampleRate);
+    const d=noiseBuf.getChannelData(0);
+    for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  }catch(e){actx=null;}
+}
+function bell(f,t,dur){
+  if(!actx||muted)return;
+  const g=actx.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(.22,t+.012);
+  g.gain.exponentialRampToValueAtTime(.0008,t+Math.min(1.5,dur+.55));
+  const o=actx.createOscillator();o.type="sine";o.frequency.value=f;
+  const o2=actx.createOscillator();o2.type="sine";o2.frequency.value=f*2;
+  const g2=actx.createGain();g2.gain.value=.28;
+  o.connect(g);o2.connect(g2);g2.connect(g);
+  g.connect(musicGain);g.connect(echoSend);
+  const st=t+Math.min(1.6,dur+.65);
+  o.start(t);o2.start(t);o.stop(st);o2.stop(st);
+}
+function ensureMusic(){
+  if(!started||muted||!actx||document.hidden||musicTimer!==null)return;
+  let t=actx.currentTime+.15;
+  for(const[f,b]of MELODY){bell(f,t,b*BEAT);t+=b*BEAT;}
+  musicTimer=setTimeout(()=>{musicTimer=null;ensureMusic();},(t-actx.currentTime+2.4)*1000);
+}
+function noiseS(dur,{type="bandpass",f=800,f1=0,q=1,peak=.3,at=.005,when=0}={}){
+  if(!actx||muted)return;
+  const t=actx.currentTime+when;
+  const src=actx.createBufferSource();src.buffer=noiseBuf;
+  const flt=actx.createBiquadFilter();flt.type=type;flt.frequency.setValueAtTime(f,t);flt.Q.value=q;
+  if(f1)flt.frequency.linearRampToValueAtTime(f1,t+dur);
+  const g=actx.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+at);
+  g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  src.connect(flt);flt.connect(g);g.connect(sfxGain);
+  src.start(t);src.stop(t+dur+.03);
+}
+function tone(type,f0,f1,dur,peak,lp=0,when=0){
+  if(!actx||muted)return;
+  const t=actx.currentTime+when;
+  const o=actx.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);
+  if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  const g=actx.createGain();
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.01);
+  g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+  if(lp){const flt=actx.createBiquadFilter();flt.type="lowpass";flt.frequency.value=lp;o.connect(flt);flt.connect(g);}
+  else o.connect(g);
+  g.connect(sfxGain);o.start(t);o.stop(t+dur+.03);
+}
+const AudioSys={
+  pop(){noiseS(.09,{f:1100,q:.9,peak:.5});tone("sine",340,75,.13,.35);},
+  puff(){noiseS(.14,{type:"lowpass",f:900,peak:.18});},
+  chime(){tone("sine",1318.5,0,.6,.14);tone("sine",1567.98,0,.7,.12,0,.09);},
+  click(){tone("triangle",880,0,.06,.12);},
+  blow(){noiseS(.8,{type:"lowpass",f:600,f1:220,peak:.4,at:.18});},
+  launch(){noiseS(.35,{f:500,f1:1900,peak:.16,at:.05});tone("sine",180,620,.3,.07);},
+  crackle(){for(let i=0;i<6;i++)noiseS(.035,{type:"highpass",f:2600,peak:.13,when:rand(0,.4)});},
+  fanfare(){[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone("sawtooth",f,0,.5,.15,2200,i*.12));noiseS(.5,{type:"highpass",f:3000,peak:.18,at:.02,when:.36});}
+};
+
+/* ================= СТАН / МІСІЇ ================= */
+const quest={gift:false,candles:false,balloons:false,letter:false,sky:false};
+let finaleShown=false,rocketsTotal=0,rocketsQuest=0,poppedCount=0,heartsN=0;
+const dockSteps=$$(".step"),dockCount=$("#dockCount");
+const letterModal=$("#letterModal"),finaleModal=$("#finaleModal");
+let lastFocus=null;
+
+function updateLock(){
+  const locked=!started||letterModal.classList.contains("open")||finaleModal.classList.contains("open");
+  document.body.classList.toggle("lock",locked);
+}
+function openModal(m){
+  lastFocus=document.activeElement;
+  m.classList.add("open");m.setAttribute("aria-hidden","false");
+  updateLock();
+  const f=m.querySelector("[data-autofocus]")||m.querySelector("button");
+  if(f)setTimeout(()=>f.focus(),80);
+}
+function closeModal(m){
+  m.classList.remove("open");m.setAttribute("aria-hidden","true");
+  updateLock();
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function markQuest(k){
+  if(quest[k])return;
+  quest[k]=true;
+  const step=dockSteps.find(s=>s.dataset.q===k);
+  if(step){
+    step.classList.add("done","just");
+    setTimeout(()=>step.classList.remove("just"),600);
+    const r=step.getBoundingClientRect();
+    burst(r.left+r.width/2,r.top,12,.5);
+  }
+  dockCount.textContent=Object.values(quest).filter(Boolean).length+"/5";
+  AudioSys.chime();
+  if(Object.values(quest).every(Boolean)&&!finaleShown){
+    finaleShown=true;
+    setTimeout(openFinale,850);
+  }
+}
+function openFinale(){
+  openModal(finaleModal);
+  AudioSys.fanfare();
+  rain(200);volley(4);
+}
+
+/* ================= ІНТРО ================= */
+const intro=$("#intro"),gift=$("#gift");
+function openGift(){
+  if(started)return;
+  started=true;
+  initAudio();
+  if(actx&&actx.state==="suspended")actx.resume();
+  ensureMusic();
+  const r=gift.getBoundingClientRect();
+  gift.classList.add("opened");
+  burst(r.left+r.width/2,r.top+r.height/2,130,1.15);
+  AudioSys.fanfare();
+  document.body.classList.add("started");
+  setTimeout(()=>{intro.classList.add("hide");updateLock();},520);
+  markQuest("gift");
+  updateLock();
+}
+$("#openGiftBtn").addEventListener("click",openGift);
+gift.addEventListener("click",openGift);
+gift.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openGift();}});
+
+/* ================= ГЕРОЙ: ЛІТЕРИ + ПАРАЛАКС ================= */
+(function buildName(){
+  const el=$("#heroName"),words=el.dataset.text.split(" ");
+  let idx=0;
+  el.innerHTML=words.map(w=>
+    `<span class="word">${[...w].map(ch=>{
+      const c=LETTER_COLORS[idx%LETTER_COLORS.length];
+      const s=`<span class="lt" style="--i:${idx};color:${c};text-shadow:0 6px 26px ${c}66">${ch}</span>`;
+      idx++;return s;
+    }).join("")}</span>`
+  ).join(" ");
+})();
+const hero=$("#hero");
+let parTick=false;
+hero.addEventListener("pointermove",e=>{
+  if(RED||parTick)return;parTick=true;
+  requestAnimationFrame(()=>{
+    const r=hero.getBoundingClientRect();
+    hero.style.setProperty("--px",((e.clientX-r.left)/r.width*2-1).toFixed(3));
+    hero.style.setProperty("--py",((e.clientY-r.top)/r.height*2-1).toFixed(3));
+    parTick=false;
+  });
+});
+let lastTrail=0;
+addEventListener("pointermove",e=>{
+  if(RED||!started||e.pointerType!=="mouse")return;
+  const now=performance.now();
+  if(now-lastTrail<38)return;
+  lastTrail=now;
+  trailSpark(e.clientX,e.clientY);
+},{passive:true});
+
+/* ================= КУЛЬКИ ================= */
+const field=$("#balloonField"),wishGrid=$("#wishGrid"),wishEmpty=$("#wishEmpty"),
+      wishCount=$("#wishCount"),reinflateBtn=$("#reinflateBtn"),balloonBanner=$("#balloonBanner");
+function buildBalloons(){
+  field.innerHTML="";poppedCount=0;
+  wishCount.textContent="💝 Зібрано: 0 / 8";
+  balloonBanner.hidden=true;reinflateBtn.hidden=true;
+  wishGrid.querySelectorAll(".wish-card").forEach(c=>c.remove());
+  wishEmpty.hidden=false;
+  const wishIdx=shuffle([...Array(WISHES.length).keys()]).slice(0,8);
+  const pairs=shuffle([...BALLOON_PAIRS]);
+  for(let i=0;i<8;i++){
+    const b=document.createElement("button");
+    b.className="balloon";b.dataset.i=i;b.dataset.wish=wishIdx[i];b.dataset.c=pairs[i][0];
+    b.setAttribute("aria-label",`Кулька ${i+1}: лопніть, щоб отримати побажання`);
+    const str=Math.round(rand(56,86));
+    b.style.setProperty("--bc",pairs[i][0]);b.style.setProperty("--bc2",pairs[i][1]);
+    b.style.setProperty("--s",rand(.88,1.12).toFixed(2));
+    b.style.setProperty("--dur",rand(3.4,5.2).toFixed(2)+"s");
+    b.style.setProperty("--del",rand(0,1.4).toFixed(2)+"s");
+    b.innerHTML=`<span class="b-float"><span class="b-body">${BEMOJI[i]}</span><svg class="b-string" width="18" height="${str}" viewBox="0 0 18 ${str}" aria-hidden="true"><path d="M9 0 Q 1 ${str*.25} 9 ${str*.5} T 9 ${str}" stroke="rgba(255,255,255,0.55)" stroke-width="1.6" fill="none"/></svg></span>`;
+    field.appendChild(b);
+  }
+}
+field.addEventListener("click",e=>{
+  const b=e.target.closest(".balloon");
+  if(!b||b.classList.contains("popped"))return;
+  const r=b.getBoundingClientRect(),bx=r.left+r.width/2,by=r.top+r.height*.35;
+  b.classList.add("popped");b.setAttribute("aria-disabled","true");
+  AudioSys.pop();
+  burst(bx,by,26,.7);
+  for(let i=0;i<10;i++)sparks.push({x:bx,y:by,vx:rand(-160,160),vy:rand(-180,60),life:0,ttl:rand(.4,.8),size:rand(1.5,2.8),c:b.dataset.c,g:150,tw:rand(0,9)});
+  const w=WISHES[+b.dataset.wish];
+  wishEmpty.hidden=true;
+  const card=document.createElement("div");
+  card.className="wish-card";card.style.setProperty("--wc",b.dataset.c);
+  card.innerHTML=`<span class="w-e">${w.e}</span><p>${w.t}</p>`;
+  wishGrid.appendChild(card);
+  poppedCount++;
+  wishCount.textContent=`💝 Зібрано: ${poppedCount} / 8`;
+  reinflateBtn.hidden=false;
+  if(poppedCount>=5)markQuest("balloons");
+  if(poppedCount===8){balloonBanner.hidden=false;rain(70);AudioSys.chime();}
+});
+reinflateBtn.addEventListener("click",()=>{
+  buildBalloons();AudioSys.chime();
+  const r=field.getBoundingClientRect();
+  burst(r.left+r.width/2,r.top+r.height/2,20,.6);
+});
+buildBalloons();
+
+/* ================= ТОРТ ================= */
+const candles=$$(".candle"),cakeStage=$("#cakeStage"),cakeWish=$("#cakeWish"),
+      blowBtn=$("#blowBtn"),blowFill=$("#blowFill"),relightBtn=$("#relightBtn");
+let cycleDone=false,blowTimers=[];
+function extinguish(c,silent){
+  if(c.classList.contains("out"))return;
+  c.classList.add("out");c.setAttribute("aria-pressed","true");
+  if(!silent)AudioSys.puff();
+  updateCake();
+}
+function relight(c){
+  c.classList.remove("out");c.setAttribute("aria-pressed","false");
+  updateCake();
+}
+function updateCake(){
+  const lit=candles.filter(c=>!c.classList.contains("out")).length;
+  if(lit===0){
+    if(!cycleDone){cycleDone=true;celebrateCake();}
+  }else{
+    cycleDone=false;
+    cakeWish.hidden=true;
+    cakeStage.classList.remove("lights-out");
+    relightBtn.hidden=true;
+    blowBtn.disabled=false;
+  }
+}
+function celebrateCake(){
+  cakeWish.hidden=false;
+  cakeStage.classList.add("lights-out");
+  relightBtn.hidden=false;blowBtn.disabled=true;
+  AudioSys.fanfare();rain(50);
+  const r=cakeStage.getBoundingClientRect();
+  const ty=Math.max(110,Math.min(r.top+30,H*.4));
+  [.25,.5,.75].forEach((f,i)=>setTimeout(()=>launchRocket(r.left+r.width*f,ty),i*220));
+  markQuest("candles");
+}
+candles.forEach(c=>{
+  const act=()=>{
+    if(c.classList.contains("out")){relight(c);AudioSys.click();}
+    else extinguish(c);
+  };
+  c.addEventListener("click",act);
+  c.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();act();}});
+});
+let holdIv=null,holdP=0;
+function startHold(e){
+  if(blowBtn.disabled||holdIv)return;
+  if(e&&e.cancelable)e.preventDefault();
+  initAudio();holdP=0;
+  holdIv=setInterval(()=>{
+    holdP+=.05;
+    blowFill.style.width=Math.min(100,holdP*100)+"%";
+    if(holdP>=1)endHold(true);
+  },40);
+}
+function endHold(done){
+  if(holdIv){clearInterval(holdIv);holdIv=null;}
+  if(done)doBlow();
+  setTimeout(()=>{blowFill.style.width="0%";},done?350:120);
+}
+function doBlow(){
+  AudioSys.blow();
+  cakeStage.classList.add("windy");
+  setTimeout(()=>cakeStage.classList.remove("windy"),1100);
+  const lit=candles.filter(c=>!c.classList.contains("out"));
+  lit.forEach((c,i)=>blowTimers.push(setTimeout(()=>extinguish(c),150+i*140)));
+}
+blowBtn.addEventListener("pointerdown",startHold);
+blowBtn.addEventListener("pointerup",()=>endHold(false));
+blowBtn.addEventListener("pointerleave",()=>endHold(false));
+blowBtn.addEventListener("pointercancel",()=>endHold(false));
+blowBtn.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat)startHold(e);});
+blowBtn.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")endHold(false);});
+relightBtn.addEventListener("click",()=>{
+  blowTimers.forEach(clearTimeout);blowTimers=[];
+  candles.forEach((c,i)=>setTimeout(()=>relight(c),i*90));
+  AudioSys.chime();
+});
+function resetCake(){
+  blowTimers.forEach(clearTimeout);blowTimers=[];
+  cycleDone=false;
+  candles.forEach(c=>{c.classList.remove("out");c.setAttribute("aria-pressed","false");});
+  cakeWish.hidden=true;cakeStage.classList.remove("lights-out","windy");
+  relightBtn.hidden=true;blowBtn.disabled=false;
+}
+
+/* ================= КОМПЛІМЕНТИ ================= */
+const complCard=$("#complCard"),complText=$("#complText"),complNum=$("#complNum"),complBtn=$("#complBtn");
+let complIdx=0,rolling=false;
+complBtn.addEventListener("click",()=>{
+  if(rolling)return;
+  rolling=true;complBtn.disabled=true;
+  complCard.classList.add("rolling");
+  let ticks=0;
+  const iv=setInterval(()=>{
+    ticks++;
+    let j;do{j=randi(COMPL.length);}while(j===complIdx);
+    complText.textContent=COMPL[j];
+    if(ticks>=9){
+      clearInterval(iv);
+      let f;do{f=randi(COMPL.length);}while(f===complIdx);
+      complIdx=f;complText.textContent=COMPL[f];
+      complNum.textContent=+complNum.textContent+1;
+      complCard.classList.remove("rolling");
+      complCard.classList.add("settle");
+      setTimeout(()=>complCard.classList.remove("settle"),500);
+      AudioSys.chime();
+      rolling=false;complBtn.disabled=false;
+    }
+  },70);
+});
+
+/* ================= ЛИСТ ================= */
+const envCard=$("#envCard"),heartsBtn=$("#heartsBtn");
+function openLetter(){
+  if(letterModal.classList.contains("open"))return;
+  openModal(letterModal);
+  markQuest("letter");
+  AudioSys.chime();
+}
+envCard.addEventListener("click",openLetter);
+envCard.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLetter();}});
+$("#letterClose").addEventListener("click",()=>closeModal(letterModal));
+letterModal.querySelector("[data-close]").addEventListener("click",()=>closeModal(letterModal));
+heartsBtn.addEventListener("click",()=>{
+  heartsN++;
+  heartsBtn.textContent=`💖 Сердечко надіслано! ×${heartsN}`;
+  const r=heartsBtn.getBoundingClientRect();
+  burstHearts(r.left+r.width/2,r.top);
+  AudioSys.chime();
+});
+
+/* ================= САЛЮТ ================= */
+const sky=$("#sky"),rocketChip=$("#rocketChip"),volleyBtn=$("#volleyBtn");
+function launchRocket(x,ty){
+  rockets.push({x,y:H+14,vy:-rand(560,700),ty:Math.max(90,Math.min(ty,H*.72)),c:pick(ROCKET_COLORS)});
+  AudioSys.launch();
+  rocketsTotal++;rocketsQuest++;
+  rocketChip.textContent=`🚀 Ракет: ${rocketsTotal}`;
+  if(rocketsQuest>=3)markQuest("sky");
+}
+function volley(n){
+  for(let i=0;i<n;i++)setTimeout(()=>launchRocket(rand(W*.12,W*.88),rand(H*.14,H*.42)),i*170);
+}
+sky.addEventListener("click",e=>{sky.classList.add("clicked");launchRocket(e.clientX,e.clientY);});
+sky.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+    e.preventDefault();sky.classList.add("clicked");
+    const r=sky.getBoundingClientRect();
+    launchRocket(r.left+r.width*rand(.2,.8),r.top+r.height*rand(.2,.5));
+  }
+});
+volleyBtn.addEventListener("click",()=>{sky.classList.add("clicked");volley(6);});
+
+/* ================= КОНФЕТІ-КНОПКИ ================= */
+$("#confettiBtn").addEventListener("click",()=>{rain(150);AudioSys.chime();});
+$("#heroConfetti").addEventListener("click",()=>{rain(150);AudioSys.chime();});
+
+/* ================= ЗВУК: ПЕРЕМИКАЧ ================= */
+const soundBtn=$("#soundBtn");
+soundBtn.addEventListener("click",()=>{
+  muted=!muted;
+  soundBtn.classList.toggle("muted",muted);
+  soundBtn.setAttribute("aria-pressed",String(!muted));
+  soundBtn.querySelector(".s-ico").textContent=muted?"🔇":"🔊";
+  soundBtn.querySelector(".s-label").textContent=muted?"Тихо":"Звук";
+  if(actx){
+    master.gain.setTargetAtTime(muted?0:.9,actx.currentTime,.04);
+    if(muted){if(musicTimer!==null){clearTimeout(musicTimer);musicTimer=null;}}
+    else{actx.resume();ensureMusic();AudioSys.click();}
+  }else if(!muted&&started){
+    initAudio();
+    if(actx){actx.resume();ensureMusic();AudioSys.click();}
+  }
+});
+document.addEventListener("visibilitychange",()=>{
+  if(!actx)return;
+  if(document.hidden)actx.suspend();
+  else if(started&&!muted)actx.resume().then(()=>ensureMusic());
+});
+
+/* ================= НАВІГАЦІЯ / REVEAL / ПРОГРЕС ================= */
+const nav=$("#nav"),navLinks=$$(".links a");
+addEventListener("scroll",()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  nav.style.setProperty("--sp",(max>0?scrollY/max*100:0)+"%");
+},{passive:true});
+const secObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(a=>a.classList.toggle("active",a.dataset.sec===e.target.id));
+    }
+  });
+},{rootMargin:"-45% 0px -50% 0px"});
+["tort","kulky","complimenty","lyst","salyut"].forEach(id=>secObs.observe(document.getElementById(id)));
+const revObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");revObs.unobserve(e.target);}});
+},{threshold:.12});
+$$(".reveal").forEach(el=>revObs.observe(el));
+dockSteps.forEach(s=>s.addEventListener("click",()=>{
+  const t=document.querySelector(s.dataset.target);
+  if(t)t.scrollIntoView({behavior:RED?"auto":"smooth"});
+}));
+
+/* ================= МОДАЛКИ: ЗАКРИТТЯ / ESC / ПАСТКА ФОКУСУ ================= */
+finaleModal.querySelector("[data-close]").addEventListener("click",()=>closeModal(finaleModal));
+$("#finaleContinue").addEventListener("click",()=>closeModal(finaleModal));
+$("#finaleAgain").addEventListener("click",()=>{
+  closeModal(finaleModal);resetAll();
+  scrollTo({top:0,behavior:RED?"auto":"smooth"});rain(60);
+});
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    if(finaleModal.classList.contains("open"))closeModal(finaleModal);
+    else if(letterModal.classList.contains("open"))closeModal(letterModal);
+  }
+  if(e.key==="Tab"){
+    const m=finaleModal.classList.contains("open")?finaleModal:letterModal.classList.contains("open")?letterModal:null;
+    if(!m)return;
+    const f=[...m.querySelectorAll("button,[href],[tabindex]:not([tabindex='-1'])")].filter(el=>el.offsetParent!==null);
+    if(!f.length)return;
+    const first=f[0],lastF=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();lastF.focus();}
+    else if(!e.shiftKey&&document.activeElement===lastF){e.preventDefault();first.focus();}
+  }
+});
+
+/* ================= ПОВНИЙ РЕСТАРТ ================= */
+function resetAll(){
+  Object.keys(quest).forEach(k=>quest[k]=false);
+  dockSteps.forEach(s=>s.classList.remove("done","just"));
+  dockCount.textContent="0/5";
+  finaleShown=false;
+  buildBalloons();
+  resetCake();
+  rocketsTotal=0;rocketsQuest=0;
+  rocketChip.textContent="🚀 Ракет: 0";
+  complIdx=0;complText.textContent=COMPL[0];complNum.textContent="1";
+  heartsN=0;heartsBtn.textContent="💖 Надіслати сердечко у відповідь";
+  sky.classList.remove("clicked");
+  if(letterModal.classList.contains("open"))closeModal(letterModal);
+  updateLock();
+}
+$("#resetBtn").addEventListener("click",()=>{
+  resetAll();scrollTo({top:0,behavior:RED?"auto":"smooth"});
+  rain(60);AudioSys.chime();
+});
+</script>
+</body>
+</html>
